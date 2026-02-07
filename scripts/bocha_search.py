@@ -97,8 +97,13 @@ def bocha_web_search(
     if exclude:
         payload["exclude"] = exclude
 
+    # 绕过代理直连 API（避免本地代理软件干扰）
+    no_proxy = {"http": None, "https": None}
+
     try:
-        response = requests.post(API_URL, headers=headers, json=payload, timeout=30)
+        response = requests.post(
+            API_URL, headers=headers, json=payload, timeout=30, proxies=no_proxy,
+        )
     except requests.exceptions.RequestException as e:
         raise RuntimeError(f"网络请求失败: {e}")
 
